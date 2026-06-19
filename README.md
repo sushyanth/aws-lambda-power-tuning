@@ -95,6 +95,8 @@ The execution output contains a `visualization` URL. Open it in a browser to see
 
 ## Key finding: cheapest memory is not always the cheapest option
 
+![Power tuning results for the balanced strategy across 128MB to 3008MB](docs/balanced-strategy-results.png)
+
 Running cost-strategy tuning with serial invocations against this function showed that **512MB was cheaper per invocation than 128MB**.
 
 Lambda pricing is based on GB-seconds (memory x duration). At 128MB, the function gets very little CPU and runs slowly. At 512MB, the extra CPU shortens execution enough that the total GB-seconds are lower, even though the per-unit rate is higher. Going above 1792MB hurts on both dimensions: cost rises sharply and duration barely improves because single-threaded Python cannot use more than one vCPU due to the GIL.
